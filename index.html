@@ -23,6 +23,7 @@
   <main>
     <h1>RGMC systems</h1>
     <p id="lead">Checking which link works. On the office network this opens the local system when Cloudflare is down.</p>
+    <p id="standby">Saved copy: checking…</p>
     <div id="list"></div>
   </main>
   <script>
@@ -36,6 +37,17 @@
       if (app.status === "emergency") return "Cloudflare down — remote fallback";
       return "Offline — office network";
     }
+    fetch("standby.json?ts=" + Date.now())
+      .then(function (r) { return r.json(); })
+      .then(function (s) {
+        var when = s.synced_at ? new Date(s.synced_at).toLocaleString() : "not yet";
+        document.getElementById("standby").textContent =
+          "If the office server is off, the last saved copy is in the private GitHub repository (" + when + "). It syncs again when the server is back online.";
+      })
+      .catch(function () {
+        document.getElementById("standby").textContent =
+          "If the office server is off, the last saved copy stays in the private GitHub repository and syncs again when the server is back.";
+      });
     const params = new URLSearchParams(location.search);
     const only = params.get("app");
     fetch("current.json?ts=" + Date.now())
