@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>RGMC systems</title>
+  <style>
+    body { margin: 0; font-family: Segoe UI, sans-serif; background: #0f172a; color: #e2e8f0; }
+    main { max-width: 880px; margin: 0 auto; padding: 28px 18px 48px; }
+    h1 { margin: 0 0 8px; font-size: 28px; }
+    p { color: #94a3b8; line-height: 1.45; }
+    .card { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 14px 16px; margin-top: 12px; }
+    .card h2 { margin: 0 0 6px; font-size: 18px; }
+    .meta { color: #94a3b8; font-size: 13px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    a.btn { text-decoration: none; background: #0284c7; color: white; border-radius: 8px; padding: 8px 12px; font-size: 14px; }
+    a.alt { background: #334155; }
+    .ok { color: #86efac; }
+    .down { color: #fca5a5; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>RGMC systems</h1>
+    <p id="lead">Checking which link works. On the office network this opens the local system when Cloudflare is down.</p>
+    <div id="list"></div>
+  </main>
+  <script>
+    function targetFor(app) {
+      if (app.status === "public-ok") return app.public;
+      if (app.emergency) return app.emergency;
+      return app.local;
+    }
+    function label(app) {
+      if (app.status === "public-ok") return "Online";
+      if (app.status === "emergency") return "Cloudflare down — remote fallback";
+      return "Offline — office network";
+    }
+    const params = new URLSearchParams(location.search);
+    const only = params.get("app");
+    fetch("current.json?ts=" + Date.now())
+      .then(function (r) { return r.json(); })
+      .then(function (data) {
+        const apps = data.apps || [];
+        if (only) {
+          const app = apps.find(function (a) { return a.id === only; });
+          if (app) {
+            const url = targetFor(app);
+            document.getElementById("lead").textContent = app.name + " — " + label(app) + ". Opening " + url;
+            location.replace(url);
+            return;
+          }
+        }
+        document.getElementById("lead").textContent =
+          "Cloudflare is the normal path. If it is down, open the office link. That address stays on the local server and does not need the internet.";
+        document.getElementById("list").innerHTML = apps.map(function (app) {
+          const cls = app.status === "public-ok" ? "ok" : "down";
+          return '<article class="card"><h2>' + app.name + '</h2><div class="meta ' + cls + '">' + label(app) +
+            '</div><div class="actions"><a class="btn" href="' + targetFor(app) + '">Open</a>' +
+            '<a class="btn alt" href="' + app.local + '">Office port</a></div></article>';
+        }).join("");
+      })
+      .catch(function () {
+        document.getElementById("lead").textContent = "Could not load the system list.";
+      });
+  </script>
+</body>
+</html>
