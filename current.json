@@ -1,5 +1,5 @@
 {
-    "updated_at":  "2026-12-20T16:08:08.3337635+08:00",
+    "updated_at":  "2026-12-20T16:13:03.8795280+08:00",
     "lanIp":  "192.168.0.253",
     "bookmark":  "https://rgmcxx.github.io/rgmc-go/",
     "internet":  true,
@@ -25,8 +25,8 @@
                      "name":  "Accounts Receivable",
                      "public":  "https://ar.rgmc.ph/",
                      "local":  "http://192.168.0.253:4000/",
-                     "emergency":  "https://scotland-following-surgeon-compounds.trycloudflare.com",
-                     "status":  "emergency"
+                     "emergency":  "",
+                     "status":  "public-ok"
                  },
                  {
                      "id":  "cmms",
