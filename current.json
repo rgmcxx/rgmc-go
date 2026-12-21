@@ -1,8 +1,8 @@
 {
-    "updated_at":  "2026-12-20T16:13:03.8795280+08:00",
+    "updated_at":  "2026-12-21T14:53:01.6879412+08:00",
     "lanIp":  "192.168.0.253",
     "bookmark":  "https://rgmcxx.github.io/rgmc-go/",
-    "internet":  true,
+    "internet":  false,
     "apps":  [
                  {
                      "id":  "portal",
@@ -10,7 +10,7 @@
                      "public":  "https://portal.rgmc.ph/",
                      "local":  "http://192.168.0.253:5500/",
                      "emergency":  "",
-                     "status":  "public-ok"
+                     "status":  "local-only"
                  },
                  {
                      "id":  "esystem",
@@ -18,7 +18,7 @@
                      "public":  "https://esystem.rgmc.ph/",
                      "local":  "http://192.168.0.253:3000/",
                      "emergency":  "",
-                     "status":  "public-ok"
+                     "status":  "local-only"
                  },
                  {
                      "id":  "ar",
@@ -26,7 +26,7 @@
                      "public":  "https://ar.rgmc.ph/",
                      "local":  "http://192.168.0.253:4000/",
                      "emergency":  "",
-                     "status":  "public-ok"
+                     "status":  "local-only"
                  },
                  {
                      "id":  "cmms",
@@ -34,7 +34,7 @@
                      "public":  "https://cmms.rgmc.ph/",
                      "local":  "http://192.168.0.253:8000/",
                      "emergency":  "",
-                     "status":  "public-ok"
+                     "status":  "local-only"
                  },
                  {
                      "id":  "proplast",
@@ -42,7 +42,7 @@
                      "public":  "https://proplast.rgmc.ph/",
                      "local":  "http://192.168.0.253:7000/",
                      "emergency":  "",
-                     "status":  "public-ok"
+                     "status":  "local-only"
                  },
                  {
                      "id":  "dumaguete",
@@ -50,7 +50,7 @@
                      "public":  "https://proplast-dumaguete.rgmc.ph/",
                      "local":  "http://192.168.0.253:7100/",
                      "emergency":  "",
-                     "status":  "public-ok"
+                     "status":  "local-only"
                  },
                  {
                      "id":  "smartpack",
@@ -58,7 +58,7 @@
                      "public":  "https://smartpack.rgmc.ph/",
                      "local":  "http://192.168.0.253:7200/",
                      "emergency":  "",
-                     "status":  "public-ok"
+                     "status":  "local-only"
                  },
                  {
                      "id":  "support",
@@ -66,7 +66,7 @@
                      "public":  "https://support.rgmc.ph/",
                      "local":  "http://192.168.0.253:9001/",
                      "emergency":  "",
-                     "status":  "public-ok"
+                     "status":  "local-only"
                  },
                  {
                      "id":  "dashboard",
@@ -74,7 +74,7 @@
                      "public":  "https://dashboard.rgmc.ph/",
                      "local":  "http://192.168.0.253:4444/",
                      "emergency":  "",
-                     "status":  "public-ok"
+                     "status":  "local-only"
                  },
                  {
                      "id":  "wifi",
@@ -82,7 +82,7 @@
                      "public":  "https://wifi.rgmc.ph/",
                      "local":  "http://192.168.0.253:5600/",
                      "emergency":  "",
-                     "status":  "public-ok"
+                     "status":  "local-only"
                  }
              ]
 }
